@@ -1,4 +1,3 @@
-const port = 4000;
 const express = require("express")
 const app = express()
 const mongoose = require("mongoose")
@@ -12,7 +11,7 @@ app.use(express.json());
 app.use(cors());
 
 // Database connection with mongo
-mongoose.connect("mongodb+srv://akalra511:Salary200000@cluster0.eppntfw.mongodb.net/e-commerce", {
+mongoose.connect(process.env.MONGODB_URL, {
     useNewUrlParser: true,
     useUnifiedTopology: true
 }).then(() => console.log("MongoDB connected"))
@@ -238,9 +237,9 @@ app.post('/getcart',fetchUser,async(req,res)=>{
     res.json(userData.cartData)
 })
 
-app.listen(port, (err) => {
+app.listen(process.env.PORT, (err) => {
     if (!err) {
-        console.log("server running on port number " + port);
+        console.log("server running on port number " + process.env.PORT);
     } else {
         console.log("Error :" + err);
     }
